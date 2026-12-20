@@ -25,19 +25,19 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(32, 32, 32, 32)
-            setBackgroundColor(Color.rgb(20, 37, 26))
+            setPadding(30, 30, 30, 30)
+            setBackgroundColor(Color.rgb(8, 8, 13))
         }
         val title = TextView(this).apply {
-            text = "☘ Tyuebx Birthday Widget"
+            text = "✧ TYUEBX / Y2K ✧"
             textSize = 25f
-            setTextColor(Color.rgb(155, 229, 100))
+            setTextColor(Color.rgb(216, 244, 255))
             gravity = Gravity.CENTER
         }
         val info = TextView(this).apply {
-            text = "Добавь виджет на главный экран:\n\n1. Зажми пустое место на рабочем столе.\n2. Открой «Виджеты».\n3. Найди Tyuebx Birthday Widget.\n4. Перетащи его на экран.\n\nДата дня рождения по умолчанию: 15 сентября."
+            text = "BIRTHDAY.exe  †  15 SEPTEMBER\n\nДобавь виджет на главный экран:\n\n1. Зажми пустое место на рабочем столе.\n2. Открой «Виджеты».\n3. Найди Tyuebx Birthday Widget.\n4. Перетащи его на экран.\n\nЧёрный глянец, серебристые детали и Y2K-эстетика."
             textSize = 16f
-            setTextColor(Color.WHITE)
+            setTextColor(Color.rgb(255, 184, 232))
             gravity = Gravity.CENTER
             setPadding(0, 24, 0, 0)
         }
