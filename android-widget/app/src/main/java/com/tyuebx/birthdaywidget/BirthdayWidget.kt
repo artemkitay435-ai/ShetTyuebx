@@ -10,7 +10,9 @@ import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Column
+import androidx.glance.layout.Row
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
@@ -29,41 +31,55 @@ class BirthdayWidget : GlanceAppWidget() {
             val today = LocalDate.now()
             var target = LocalDate.of(today.year, 9, 15)
             if (!today.isBefore(target)) target = target.plusYears(1)
-            val targetDateTime = LocalDateTime.of(target, LocalTime.MIDNIGHT)
-            val remaining = Duration.between(LocalDateTime.now(), targetDateTime).coerceAtLeast(Duration.ZERO)
+            val remaining = Duration.between(
+                LocalDateTime.now(),
+                LocalDateTime.of(target, LocalTime.MIDNIGHT)
+            ).coerceAtLeast(Duration.ZERO)
             val days = remaining.toDays()
             val hours = remaining.toHours() % 24
             val minutes = remaining.toMinutes() % 60
 
             Column(
                 modifier = GlanceModifier.fillMaxSize()
-                    .background(Color(0xFF14251A))
-                    .padding(14.dp),
+                    .background(Color(0xFF08080D))
+                    .padding(12.dp),
                 verticalAlignment = Alignment.Vertical.CenterVertically,
                 horizontalAlignment = Alignment.Horizontal.CenterHorizontally
             ) {
+                Row(
+                    modifier = GlanceModifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.Vertical.CenterVertically,
+                    horizontalAlignment = Alignment.Horizontal.CenterHorizontally
+                ) {
+                    Text("✧", style = TextStyle(color = ColorProvider(Color(0xFFBDEBFF)), fontSize = 17.sp))
+                    Text(
+                        "  TYUEBX  /  Y2K  ",
+                        style = TextStyle(color = ColorProvider(Color(0xFFE9F5FF)), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    )
+                    Text("✧", style = TextStyle(color = ColorProvider(Color(0xFFFFB8E8)), fontSize = 17.sp))
+                }
                 Text(
-                    text = "☘ TYUEBX • MINECRAFT",
-                    style = TextStyle(color = ColorProvider(Color(0xFF9BE564)), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    "BIRTHDAY.exe",
+                    style = TextStyle(color = ColorProvider(Color(0xFF9BA7B8)), fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 )
                 Text(
-                    text = "До дня рождения",
-                    style = TextStyle(color = ColorProvider(Color.White), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    "15 SEPTEMBER",
+                    style = TextStyle(color = ColorProvider(Color(0xFFFFFFFF)), fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 )
                 Text(
-                    text = "$days",
-                    style = TextStyle(color = ColorProvider(Color(0xFF72E04A)), fontSize = 34.sp, fontWeight = FontWeight.Bold)
+                    "$days",
+                    style = TextStyle(color = ColorProvider(Color(0xFFD8F4FF)), fontSize = 38.sp, fontWeight = FontWeight.Bold)
                 )
                 Text(
-                    text = "ДНЕЙ",
-                    style = TextStyle(color = ColorProvider(Color.White), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    "D A Y S   L E F T",
+                    style = TextStyle(color = ColorProvider(Color(0xFFFFB8E8)), fontSize = 9.sp, fontWeight = FontWeight.Bold)
                 )
                 Text(
-                    text = "%02d ч  %02d мин".format(hours, minutes),
-                    style = TextStyle(color = ColorProvider(Color(0xFFD4E8D0)), fontSize = 13.sp)
+                    "†  %02d H   %02d MIN  †".format(hours, minutes),
+                    style = TextStyle(color = ColorProvider(Color(0xFFBDEBFF)), fontSize = 12.sp)
                 )
                 Button(
-                    text = "Открыть",
+                    text = "OPEN  ✦",
                     onClick = actionStartActivity<MainActivity>()
                 )
             }
