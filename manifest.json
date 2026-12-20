@@ -1,0 +1,20 @@
+{
+  "name": "Birthday Quest — Minecraft",
+  "short_name": "Birthday Quest",
+  "description": "Пиксельный счётчик до дня рождения",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#263b54",
+  "background_color": "#8fd3ff",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
