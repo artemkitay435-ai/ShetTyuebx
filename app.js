@@ -1,0 +1,16 @@
+// День рождения: 15 сентября. Месяцы в JavaScript считаются с нуля.
+const BIRTHDAY_DAY=15, BIRTHDAY_MONTH=8;
+const $=id=>document.getElementById(id);
+const seasons=[
+{name:'ЗИМА',icon:'❄',sky:'#b9e8ff',low:'#dff6ff',bits:['❄','✦']},
+{name:'ВЕСНА',icon:'🌸',sky:'#bcebd0',low:'#e6f7d8',bits:['✿','✦']},
+{name:'ЛЕТО',icon:'☀',sky:'#8fd3ff',low:'#d7f5b0',bits:['✦','·']},
+{name:'ОСЕНЬ',icon:'🍂',sky:'#f5bd83',low:'#f7dfb4',bits:['◆','▪']}
+];
+function season(){const m=new Date().getMonth(),i=[11,0,1].includes(m)?0:[2,3,4].includes(m)?1:[5,6,7].includes(m)?2:3,s=seasons[i];document.documentElement.style.setProperty('--sky',s.sky);document.documentElement.style.setProperty('--lower',s.low);$('season').textContent=s.icon+' '+s.name;$('flakes').innerHTML='';for(let n=0;n<16;n++){let e=document.createElement('span');e.textContent=s.bits[n%2];e.style.cssText='position:absolute;left:'+Math.random()*95+'%;top:'+Math.random()*70+'%;color:'+['#fff','#ffb8d2','#ffe17a','#e87532'][i]+';font-size:16px;animation:breathe 3s infinite';$('flakes').append(e)}}
+function targetDate(now){let y=now.getFullYear(),t=new Date(y,BIRTHDAY_MONTH,BIRTHDAY_DAY);let today=now.getMonth()===BIRTHDAY_MONTH&&now.getDate()===BIRTHDAY_DAY;if(!today&&now>t)t=new Date(++y,BIRTHDAY_MONTH,BIRTHDAY_DAY);return {t,today}}
+function update(){let now=new Date(),{t,today}=targetDate(now);if(today){$('party').hidden=false;$('timer').hidden=true;$('eyebrow').textContent='СЕГОДНЯ ТВОЙ ОСОБЕННЫЙ ДЕНЬ';$('heading').innerHTML='НОВЫЙ<br>УРОВЕНЬ!';$('date').textContent='15 СЕНТЯБРЯ • ПРАЗДНУЕМ!';$('percent').textContent='ДОСТИЖЕНИЕ РАЗБЛОКИРОВАНО!';return} $('party').hidden=true;$('timer').hidden=false;let d=t-now,days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000),pad=n=>String(n).padStart(2,'0');$('days').textContent=String(days).padStart(3,'0');$('hours').textContent=pad(h);$('minutes').textContent=pad(m);$('seconds').textContent=pad(s);$('date').textContent='15 СЕНТЯБРЯ '+t.getFullYear();let prev=new Date(t.getFullYear()-1,BIRTHDAY_MONTH,BIRTHDAY_DAY),pct=Math.min(100,Math.max(0,(now-prev)/(t-prev)*100));$('progress').style.width=pct+'%';$('percent').textContent='ПРОГРЕСС ДО ПРАЗДНИКА: '+Math.floor(pct)+'%'}
+$('share').onclick=async()=>{let {t,today}=targetDate(new Date()),msg=today?'Сегодня мой день рождения! 🎉':'До моего дня рождения '+t.toLocaleDateString('ru-RU')+' осталось '+$('days').textContent+' дней! 🎂';try{if(navigator.share)await navigator.share({title:'Birthday Quest',text:msg,url:location.href});else{await navigator.clipboard.writeText(msg+' '+location.href);$('share').textContent='✓ СКОПИРОВАНО'}}catch(e){if(e.name!=='AbortError')alert(msg)}};
+$('hintBtn').onclick=()=>$('hint').scrollIntoView({behavior:'smooth'});$('close').onclick=()=>$('hint').hidden=true;$('continue').onclick=()=>$('party').hidden=true;
+season();update();setInterval(update,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){season();update()}});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(console.warn));
