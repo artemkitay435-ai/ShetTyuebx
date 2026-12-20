@@ -1,0 +1,9 @@
+{
+  "Name": "UltimateCheatMenu",
+  "Author": "Tyuebx",
+  "Version": "1.0.0",
+  "Description": "Single-player utility menu for Stardew Valley 1.6.15.",
+  "UniqueID": "Tyuebx.UltimateCheatMenu",
+  "EntryDll": "UltimateCheatMenu.dll",
+  "MinimumApiVersion": "4.5.2"
+}
